@@ -1,4 +1,4 @@
-.PHONY: help setup lint lint-fix test coverage goreleaser-check build
+.PHONY: help setup lint lint-fix test coverage goreleaser-check build nix-vendor-hash
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
@@ -33,5 +33,8 @@ goreleaser-check: ## Validate .goreleaser.yaml and run a snapshot release withou
 
 build: setup ## Build the vau binary
 	go build -o vau .
+
+nix-vendor-hash: ## Update vendorHash in flake.nix
+	nix run --inputs-from . nixpkgs#nix-update -- --flake --version=skip vau
 
 .DEFAULT_GOAL := help
