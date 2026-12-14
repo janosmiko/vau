@@ -38,6 +38,8 @@ jobs:
       - name: Open or update PR
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
+          # GITHUB_TOKEN may not open PRs here, and its PRs never start the required CI checks.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           branch: nix/vendor-hash
           delete-branch: true
           add-paths: flake.nix

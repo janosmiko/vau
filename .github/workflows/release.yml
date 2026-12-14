@@ -60,8 +60,21 @@ jobs:
       - name: Run govulncheck
         run: govulncheck ./...
 
+  # A stale vendorHash breaks `nix run github:janosmiko/vau` for this tag.
+  verify-flake-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+
+      - name: Build flake
+        run: nix build .#default --no-link
+
   release:
-    needs: [build-and-test, lint, govulncheck]
+    needs: [build-and-test, lint, govulncheck, verify-flake-build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
