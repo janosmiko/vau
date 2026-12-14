@@ -30,7 +30,7 @@
             inherit version;
 
             src = lib.cleanSource ./.;
-            vendorHash = "sha256-KjJ1KzuTxJvtkTj+EKEjG4JwXvMY67Xo0qWLe7SeAJs=";
+            vendorHash = "sha256-J6E+Ar99awH3zA6LptNxVwBEi9pR/URrRS11E+tNXWo=";
 
             env = {
               CGO_ENABLED = 0;
