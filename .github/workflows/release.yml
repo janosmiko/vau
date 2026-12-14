@@ -99,6 +99,17 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      # The App is installed only on the tap repo, and the token covers this repo unless the list names others.
+      - name: Create tap-publisher token
+        id: tap
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.TAP_CLIENT_ID }}
+          private-key: ${{ secrets.TAP_PRIVATE_KEY }}
+          owner: janosmiko
+          repositories: homebrew-tap
+          permission-contents: write
+
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7
         with:
@@ -107,7 +118,7 @@ jobs:
           args: release --clean --config .goreleaser.yaml
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          HOMEBREW_TAP_TOKEN: ${{ steps.tap.outputs.token }}
 
       # SLSA provenance lets `gh attestation verify` and Scorecard confirm
       # these artifacts came from this repo at this commit.
