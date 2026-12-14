@@ -39,3 +39,7 @@ dist/
 
 # TODO (local)
 TODO.md
+
+# Nix
+result
+result-*
