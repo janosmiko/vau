@@ -29,6 +29,15 @@ brew install janosmiko/tap/vau
 go install github.com/janosmiko/vau@latest  # binary installs as "vau"
 ```
 
+### Nix
+
+Requires flakes enabled (`experimental-features = nix-command flakes`).
+To run without installing:
+
+```bash
+nix run github:janosmiko/vau
+```
+
 ### Build from source
 
 ```bash
