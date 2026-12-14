@@ -22,10 +22,17 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
     steps:
+      # CI does not start on PRs opened with GITHUB_TOKEN, so the required checks never run.
+      - name: Create ci-bot token
+        id: ci-bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.CI_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.CI_BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -38,8 +45,7 @@ jobs:
       - name: Open or update PR
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
-          # GITHUB_TOKEN may not open PRs here, and its PRs never start the required CI checks.
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          token: ${{ steps.ci-bot.outputs.token }}
           branch: nix/vendor-hash
           delete-branch: true
           add-paths: flake.nix
