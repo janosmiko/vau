@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.5](https://github.com/janosmiko/vau/compare/v0.7.4...v0.7.5) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** bump Go toolchain to 1.27.5 and x/net to v0.64.0 ([#39](https://github.com/janosmiko/vau/issues/39)) ([622becd](https://github.com/janosmiko/vau/commit/622becdb325f6c514bb4d8d0c6fe3a120f2607e0))
+
 ## [0.7.4](https://github.com/janosmiko/vau/compare/v0.7.3...v0.7.4) (2026-11-23)
 
 
